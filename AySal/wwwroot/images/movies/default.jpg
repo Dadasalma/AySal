@@ -1,0 +1,12 @@
+﻿// Dans MoviesController.cs, modifiez la méthode Create :
+if (imageFile != null && imageFile.Length > 0)
+{
+    // ... gestion de l'upload
+}
+else
+{
+    // Image par défaut basée sur le genre
+    movie.ImagePath = movie.VisionType == Vision.Salma 
+        ? "/images/movies/default-romance.jpg"
+        : "/images/movies/default-action.jpg";
+}

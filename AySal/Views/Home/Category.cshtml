@@ -1,0 +1,163 @@
+﻿@model IEnumerable<AySal.Models.Movie>
+
+@{
+    ViewData["Title"] = ViewBag.CategoryName;
+}
+
+<div class="container mt-5">
+    <div class="glass-card p-5">
+        <div class="text-center mb-5">
+            <h1 class="display-4 mb-3">
+                @if (ViewBag.CategoryName == "SalmaVision")
+                {
+                    <span class="salma-gradient">💖 @ViewBag.CategoryName</span>
+                }
+                else if (ViewBag.CategoryName == "AymaneVision")
+                {
+                    <span class="aymane-gradient">⚡ @ViewBag.CategoryName</span>
+                }
+                else
+                {
+                    @ViewBag.CategoryName
+                }
+            </h1>
+            <p class="lead">@ViewBag.CategoryDescription</p>
+            <p class="text-muted">@Model.Count() films disponibles</p>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <h3>Aucun film disponible dans cette catégorie pour le moment.</h3>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-primary mt-3">Retour à l'accueil</a>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                @foreach (var movie in Model)
+                {
+                    <div class="col-md-4 col-lg-3 mb-4">
+                        <div class="movie-card h-100">
+                            <div class="movie-poster">
+                                @if (!string.IsNullOrEmpty(movie.ImagePath))
+                                {
+                                    <img src="@movie.ImagePath" class="card-img-top" alt="@movie.Title">
+                                }
+                                else
+                                {
+                                    <div class="placeholder-poster">
+                                        <i class="fas fa-film fa-3x"></i>
+                                    </div>
+                                }
+                                <div class="movie-badge @(movie.Vision == AySal.Models.Vision.SalmaVision ? "salma-badge" : "aymane-badge")">
+                                    @movie.Vision
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">@movie.Title</h5>
+                                <p class="card-text text-muted">
+                                    <small>@movie.Year • @movie.Duration min</small>
+                                </p>
+                                <p class="card-text">@movie.Description</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="rating">
+                                        <span class="stars">@movie.Rating.ToString("0.0")</span>
+                                        <i class="fas fa-star text-warning"></i>
+                                    </div>
+                                    <span class="views">
+                                        <i class="fas fa-eye"></i> @movie.Views.ToString("N0")
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <a href="#" class="btn btn-sm btn-outline-primary w-100">
+                                    <i class="fas fa-play-circle"></i> Regarder
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .salma-gradient {
+        background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .aymane-gradient {
+        background: linear-gradient(45deg, #4a90e2, #63b3ed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .movie-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .movie-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .movie-poster {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .movie-poster img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .placeholder-poster {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .movie-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+
+    .salma-badge {
+        background: rgba(255, 107, 157, 0.9);
+        color: white;
+    }
+
+    .aymane-badge {
+        background: rgba(74, 144, 226, 0.9);
+        color: white;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+</style>

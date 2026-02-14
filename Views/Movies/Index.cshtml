@@ -1,0 +1,16 @@
+﻿@model IEnumerable<AySal.Models.Movie>
+@{ViewData[""Title""]=""Films"";}
+<div class=""container mt-4"">
+<h1>Films</h1>
+<a asp-action=""Create"" class=""btn btn-success mb-3"">Ajouter</a>
+<div class=""row"">
+@foreach(var m in Model){
+<div class=""col-md-3 mb-4"">
+<div class=""card h-100"">
+<img src=""@m.ImagePath"" class=""card-img-top"" alt=""@m.Title"" style=""height:400px;object-fit:cover;"">
+<div class=""card-body"">
+<h5>@m.Title</h5>
+<p>@m.Year</p>
+<a asp-action=""Details"" asp-route-id=""@m.Id"" class=""btn btn-primary btn-sm"">Détails</a>
+</div></div></div>}
+</div></div>

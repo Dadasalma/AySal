@@ -1,0 +1,51 @@
+@model IEnumerable<AySal.Models.Movie>
+
+    @{
+    ViewData["Title"] = "Films";
+    }
+
+    <div class="container">
+        <h1 class="mb-4">@ViewData["Title"]</h1>
+
+        @if (User.IsInRole("Admin"))
+    {
+        <p>
+            <a asp-action="Create" class="btn btn-primary">Ajouter un nouveau film</a>
+        </p>
+    }
+
+        <div class="row">
+            @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="@item.ImagePath" class="card-img-top" alt="@item.Title" style="height: 300px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Title (@item.Year)</h5>
+                        <p class="card-text text-muted">
+                            <strong>Genre:</strong> @item.MovieGenre<br>
+                            <strong>Réalisateur:</strong> @item.Director<br>
+                            <strong>Note:</strong> @item.Rating/10<br>
+                            <strong>Vision:</strong> @item.Vision<br>
+                            <strong>Vues:</strong> @item.Views.ToString("N0")
+                        </p>
+                        <p class="card-text">@(item.Description.Length > 100 ? item.Description.Substring(0, 100) + "..." : item.Description)</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary">Détails</a>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                            <div>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Modifier</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                            </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        </div>
+    </div>

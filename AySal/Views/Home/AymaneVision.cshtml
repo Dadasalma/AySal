@@ -1,0 +1,156 @@
+@using AySal.Models
+@model IEnumerable<AySal.Models.Movie>
+@{
+    ViewData["Title"] = "Aymane's Vision - Action & Thriller Zone";
+}
+
+<div class="container-fluid min-vh-100 py-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="glass-card p-5 text-center" style="border-left: 5px solid var(--aymane-blue);">
+                <div class="d-flex align-items-center justify-content-center mb-4">
+                    <div class="rounded-circle p-3 me-3" style="background: rgba(0, 180, 216, 0.2);">
+                        <i class="bi bi-lightning-charge-fill fs-1" style="color: var(--aymane-blue);"></i>
+                    </div>
+                    <div>
+                        <h1 class="display-4 fw-bold mb-2">Aymane's Vision</h1>
+                        <p class="lead text-muted">Action & Thriller Zone</p>
+                    </div>
+                </div>
+                <p class="fs-5">
+                    Experience adrenaline, high-stakes thrillers, and the chilling depths of horror.
+                    Designed for thrill-seekers and action lovers who crave excitement.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Movies Grid -->
+    <div class="row">
+        <div class="col-12 mb-4">
+            <h2 class="fw-bold mb-4">? Action & Thriller Collection</h2>
+        </div>
+
+        @if (Model != null && Model.Any(m => m.Vision == AySal.Models.Vision.AymaneVision))
+        {
+            @foreach (var movie in Model.Where(m => m.Vision == AySal.Models.Vision.AymaneVision))
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="glass-card h-100 movie-card">
+                        <div class="position-relative mb-3">
+                            <img src="@movie.ImagePath" class="img-fluid rounded" alt="@movie.Title"
+                                 style="height: 200px; width: 100%; object-fit: cover;">
+                            <span class="position-absolute top-0 end-0 m-2 badge bg-aymane">
+                                @movie.MovieGenre
+                            </span>
+                        </div>
+                        <h5 class="fw-bold">@movie.Title</h5>
+                        <p class="small text-muted">@movie.Year • @movie.Director</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="text-warning">? @movie.Rating/10</span>
+                            <small class="text-muted">@movie.Views.ToString("N0") views</small>
+                        </div>
+                        <p class="small">@movie.Description.Substring(0, Math.Min(100, movie.Description.Length))...</p>
+                        <a href="/Movies/Details/@movie.Id" class="btn btn-sm btn-aymane w-100">View Details</a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <div class="glass-card p-5">
+                    <i class="bi bi-lightning-charge fs-1 text-aymane mb-3"></i>
+                    <h3>No Action Movies Yet</h3>
+                    <p class="text-muted">Aymane's zone is waiting for adrenaline-pumping action.</p>
+                    <a href="/Movies/Create" class="btn btn-aymane">Add First Movie</a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Action Stats -->
+    <div class="row mt-5">
+        <div class="col-md-6 mb-4">
+            <div class="glass-card p-4 h-100">
+                <h4 class="fw-bold mb-3">?? Action Elements</h4>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Adrenaline Rush</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar" style="width: 95%; background: var(--aymane-blue);"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Suspense Level</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar" style="width: 88%; background: var(--aymane-orange);"></div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Thrill Factor</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar" style="width: 92%; background: var(--aymane-blue);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="glass-card p-4 h-100">
+                <h4 class="fw-bold mb-3">?? Popular Genres</h4>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge p-2" style="background: var(--aymane-blue);">Action</span>
+                    <span class="badge p-2" style="background: var(--aymane-orange);">Thriller</span>
+                    <span class="badge p-2" style="background: #00b4d8;">Sci-Fi</span>
+                    <span class="badge p-2" style="background: #ff6d00;">Horror</span>
+                    <span class="badge p-2" style="background: #0099cc;">Adventure</span>
+                    <span class="badge p-2" style="background: #ff8533;">Mystery</span>
+                    <span class="badge p-2" style="background: #33ccff;">Crime</span>
+                    <span class="badge p-2" style="background: #ff9966;">Suspense</span>
+                </div>
+                <div class="mt-4">
+                    <h5>Ready for Action?</h5>
+                    <p class="small text-muted">Grab your popcorn and get ready for an adrenaline-filled experience!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <a href="/" class="btn btn-outline-light">
+                <i class="bi bi-arrow-left me-2"></i> Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-aymane {
+        background: linear-gradient(45deg, var(--aymane-blue), var(--aymane-orange)) !important;
+    }
+
+    .movie-card {
+        transition: transform 0.3s ease;
+    }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+        }
+
+    .text-aymane {
+        color: var(--aymane-blue) !important;
+    }
+</style>
+

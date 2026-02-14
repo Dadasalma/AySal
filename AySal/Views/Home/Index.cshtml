@@ -1,0 +1,175 @@
+﻿@model IEnumerable<AySal.Models.Movie>
+
+@{
+    ViewData["Title"] = "Home";
+
+    // Cast ViewBag.Stats safely
+    var stats = ViewBag.Stats as AySal.Models.HomeStatsViewModel;
+    var totalMovies = stats?.TotalMovies ?? 0;
+    var totalViews = stats?.TotalViews ?? 0;
+    var avgRating = stats?.AvgRating ?? 0.0;
+}
+
+<!-- Hero Section -->
+<div class="position-relative overflow-hidden" style="min-height: 60vh; background: linear-gradient(135deg, rgba(255, 27, 107, 0.1) 0%, rgba(69, 202, 255, 0.1) 100%);">
+    <div class="container position-relative" style="z-index: 2; padding-top: 100px;">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-1 fw-bold mb-4" style="font-size: 5rem; color: #FF1B6B;">
+                    S&A Flix
+                </h1>
+                <p class="lead mb-4" style="color: #fff; font-size: 1.5rem;">
+                    Where <span style="color: #FF1B6B;">Salma's Romance</span> meets <span style="color: #45CAFF;">Aymane's Adrenaline</span>
+                </p>
+                <p class="text-white-50 mb-5" style="font-size: 1.1rem;">
+                    Experience the ultimate movie streaming platform with dual visions and curated collections.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="@Url.Action("SalmaVision", "Home")" class="btn btn-lg px-5 py-3" style="background: #FF1B6B; border: none; border-radius: 15px; color: white; font-weight: 600;">
+                        💖 Explore Romance
+                    </a>
+                    <a href="@Url.Action("AymaneVision", "Home")" class="btn btn-lg px-5 py-3" style="background: #45CAFF; border: none; border-radius: 15px; color: white; font-weight: 600;">
+                        ⚡ Feel the Action
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-4">
+                    <!-- Stats Cards with Real Data -->
+                    <div class="col-6">
+                        <div class="p-4 text-center" style="background: rgba(255, 255, 255, 0.1); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <h2 class="display-4 fw-bold mb-0" style="color: #FF1B6B;">
+                                @totalMovies
+                            </h2>
+                            <p class="text-white-50 mb-0">Movies</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-4 text-center" style="background: rgba(255, 255, 255, 0.1); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <h2 class="display-4 fw-bold mb-0" style="color: #45CAFF;">
+                                @(totalViews / 1000000)M
+                            </h2>
+                            <p class="text-white-50 mb-0">Views</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-4 text-center" style="background: rgba(255, 255, 255, 0.1); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <h2 class="display-4 fw-bold mb-0" style="color: #FF1B6B;">
+                                @avgRating
+                            </h2>
+                            <p class="text-white-50 mb-0">Avg Rating</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-4 text-center" style="background: rgba(255, 255, 255, 0.1); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <h2 class="display-4 fw-bold mb-0" style="color: #45CAFF;">
+                                4K
+                            </h2>
+                            <p class="text-white-50 mb-0">Quality</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Movies Section -->
+@if (Model != null && Model.Any())
+{
+    <div class="container py-5 mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold" style="color: white;">🔥 Featured This Week</h2>
+            <a href="@Url.Action("Index", "Movies")" class="text-decoration-none" style="color: #45CAFF;">View All →</a>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var movie in Model)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="movie-card position-relative overflow-hidden" style="border-radius: 20px; height: 400px;">
+                        <img src="@movie.ImagePath" alt="@movie.Title" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="position-absolute w-100 h-100 top-0 start-0" style="background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);">
+                            <div class="position-absolute bottom-0 start-0 p-3 w-100">
+                                <span class="badge mb-2" style="background: @(movie.Vision == AySal.Models.Vision.SalmaVision ? "#FF1B6B" : "#45CAFF"); padding: 8px 16px;">
+                                    @movie.Vision
+                                </span>
+                                <h5 class="text-white fw-bold mb-1">@movie.Title</h5>
+                                <p class="text-white-50 small mb-2">@movie.Year • ⭐ @movie.Rating</p>
+                                <a href="@Url.Action("Details", "Movies", new { id = movie.Id })" class="btn btn-sm" style="background: rgba(255, 255, 255, 0.2); border: none; color: white;">
+                                    Watch Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+<!-- Categories Section -->
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="category-card position-relative overflow-hidden p-5" style="background: rgba(255, 27, 107, 0.15); border-radius: 30px; border: 2px solid rgba(255, 27, 107, 0.3); min-height: 300px;">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="me-3" style="width: 60px; height: 60px; background: #FF1B6B; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 30px;">💖</span>
+                    </div>
+                    <h3 class="mb-0" style="color: white;">Salma's Vision</h3>
+                </div>
+                <p class="text-white-50 mb-4">Romance & Drama Gallery</p>
+                <p class="text-white mb-4">Dive into a world of raw emotion, heartbreaking romance, and powerful character dramas. Curated with passion and elegance.</p>
+                <div class="d-flex gap-2 mb-4">
+                    <span class="badge" style="background: #FF1B6B; padding: 8px 16px;">Romance</span>
+                    <span class="badge" style="background: #FF1B6B; padding: 8px 16px;">Drama</span>
+                    <span class="badge" style="background: #FF1B6B; padding: 8px 16px;">Emotional</span>
+                </div>
+                <a href="@Url.Action("SalmaVision", "Home")" class="btn px-4 py-2" style="background: #FF1B6B; border: none; border-radius: 15px; color: white; font-weight: 600;">
+                    Enter Gallery →
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="category-card position-relative overflow-hidden p-5" style="background: rgba(69, 202, 255, 0.15); border-radius: 30px; border: 2px solid rgba(69, 202, 255, 0.3); min-height: 300px;">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="me-3" style="width: 60px; height: 60px; background: #45CAFF; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 30px;">⚡</span>
+                    </div>
+                    <h3 class="mb-0" style="color: white;">Aymane's Vision</h3>
+                </div>
+                <p class="text-white-50 mb-4">Action & Thriller Zone</p>
+                <p class="text-white mb-4">Experience adrenaline, high-stakes thrillers, and the chilling depths of horror. Designed for thrill-seekers and action lovers.</p>
+                <div class="d-flex gap-2 mb-4">
+                    <span class="badge" style="background: #45CAFF; padding: 8px 16px;">Action</span>
+                    <span class="badge" style="background: #45CAFF; padding: 8px 16px;">Thriller</span>
+                    <span class="badge" style="background: #45CAFF; padding: 8px 16px;">Horror</span>
+                </div>
+                <a href="@Url.Action("AymaneVision", "Home")" class="btn px-4 py-2" style="background: #45CAFF; border: none; border-radius: 15px; color: white; font-weight: 600;">
+                    Enter Zone →
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .movie-card {
+        transition: transform 0.3s ease;
+    }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+        }
+
+    .category-card {
+        transition: all 0.3s ease;
+    }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+</style>
